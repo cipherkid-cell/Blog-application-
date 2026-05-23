@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head.ejs') %>
+    
+    <title>Youtube Blog</title>
+</head>
+
+<body>
+    
+    <%- include('./partials/nav.ejs') %>
+    <form action="/api/signup" method="post">
+                <label>Fullname</label>
+        <input type = "text" name="fullName" required><br><br>
+        <label>Email</label>
+        <input type = "text" name="email" required><br><br>
+        <label>Password</label>
+        <input type = "password" name="password" required><br>
+
+        <button type ="submit">Signup</button>
+        
+    </form>
+    <%- include('./partials/script.ejs') %>
+</body>
+
+</html>

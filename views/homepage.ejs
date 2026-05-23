@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head.ejs') %>
+    
+    <title>Youtube Blog</title>
+</head>
+
+<body>
+    
+    <%- include('./partials/nav.ejs') %>
+    
+    
+         <div class="container my-5">
+  <div class="row row-cols-1 row-cols-md-4 g-4">
+    <% blogs.forEach(blog => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-transparent border-0">
+            <h5 class="card-title text-center mb-0"><%= blog.title %></h5>
+          </div>
+
+          <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="<%= blog.title %>" style="height: 200px; object-fit: cover;">
+
+          <div class="card-body">
+            <p class="card-text text-muted">
+              <%= blog.body.substring(0, 100) %>...
+            </p>
+          </div>
+          
+          <div class="card-footer bg-transparent border-0">
+            <a href="/<%= blog._id %>" class="btn btn-outline-primary btn-sm w-100">Read More</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+        
+        
+    
+    <%- include('./partials/card.ejs') %>
+    <%- include('./partials/script.ejs') %>
+
+
+   
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head.ejs') %>
+    
+    <title>Add blog</title>
+</head>
+
+<body>
+    
+    <%- include('./partials/nav.ejs') %>
+    <form action = "/api/add-blog" method = "post" enctype="multipart/form-data">
+    <div class="mb-3">
+    <div class="form-floating">
+  <textarea class="form-control" id="floatingTextarea" name = "title"></textarea>
+  <label for="floatingTextarea">Title</label>
+</div>
+  </div>
+  <br>
+  <br>
+  <div class="form-floating">
+  <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" name="body"></textarea>
+  <label for="floatingTextarea2">Content</label>
+  </div>
+  <input type="file" name= "file">
+  <br>
+  <br>
+  <input type="submit">
+    </form>
+    
+    <%- include('./partials/script.ejs') %>
+
+
+    
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head.ejs') %>
+    
+    <title>Add blog</title>
+</head>
+<body>
+    <%- include('./partials/nav.ejs') %>
+    <img src = "<%= blog.coverImageURL %>" width="320px" height="320px">
+     <h1><%= blog.title %></h1>
+    <p><%= blog.body %></p>
+    
+        <%- include('./partials/script.ejs') %>
+        <br><br>
+        <h5>Created by: <img src="<%= blog.createdBy.profileImageURL %>" alt="Profile Image" width="50" height="50"> <%= blog.createdBy.fullName %></h5>
+        <br><br>
+
+        <h5>Add comments</h5>
+    <form action="/blog/<%= blog._id %>" method="post">
+        <input type="text" name = "content">
+        <button type="submit">Add</button>
+    </form>
+
+    <h5>Comments(<%= (comments.length) %>)</h5>
+
+     <% comments.forEach(comment => { %>
+      <h6>User: <%= comment.createdBy.fullName %></h6>
+      <p><%= comment.content %></p>
+     <% }) %>
+</body>
+</html>
